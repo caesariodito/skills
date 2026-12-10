@@ -1,6 +1,6 @@
 ---
 name: teach
-description: Explain a system, implementation or proposed design progressively from big picture to pipeline, phases and data model. Use when user asks to understand, explore visually or inspect design choices before deciding.
+description: Explain a system, implementation or proposed design in chat, from big picture to pipeline, phases and data model. Use when the user asks to understand a system or explore design choices before deciding.
 license: MIT
 ---
 
@@ -22,10 +22,10 @@ Start with smallest complete explanation. Add detail where requested or where ne
 
 Follow one synthetic example through relevant phases. Keep names and values consistent. Show only applicable levels; do not manufacture data models for a prose question. Mark observed facts, assumptions, proposals and unresolved questions visibly.
 
-## Native visualization
+## Delivery
 
-Explicit `/teach` or `/skill:teach` invocation writes a grounded Markdown/Mermaid explanation and opens installed Visualizer by default, unless user requests text only. Work directly; no visualization child session. Read [visual](../visual/SKILL.md) and its [shared Visualizer delivery rules](../visual/references/visualizer.md) fully; use the same artifact, compatibility, launch and verification boundaries. Teach owns explanation structure; visual owns rendering. Do not invoke another agent or create a second document. Automatic skill selection may stay in chat; do not open GUI without requested visualization or prior approval.
+Explain in chat by default, including for `/teach` or `/skill:teach`. When a diagram helps or the user requests one, include D2 source in a fenced `d2` code block with a short text explanation. Do not open a GUI or generate files unless explicitly requested.
 
-For proposed architectures, use [architect](../architect/SKILL.md). Visualization is working explanation, not canonical authority; accepted decisions go into lifecycle spec, and durable visual artifacts are optional derived views.
+For proposed architectures, use [architect](../architect/SKILL.md). Diagrams explain decisions; accepted decisions go into the lifecycle spec.
 
 Adapted from pstack; see [provenance](UPSTREAM.md).

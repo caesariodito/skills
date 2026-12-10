@@ -70,8 +70,8 @@ for (const path of ['arena/SKILL.md', 'independent-review/SKILL.md']) {
   for (const phrase of ['HC_TERMINAL_ID', 'native Git worktrees', 'Herdr retired']) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
   assert.doesNotMatch(text, /require HERDR_ENV=1|Require HERDR_ENV=1/);
 }
-assert.match(read('teach/SKILL.md'), /Work directly; no visualization child session/);
-assert.ok(read('teach/SKILL.md').includes('../visual/references/visualizer.md'));
+const teach = read('teach/SKILL.md');
+for (const phrase of ['## Progressive view', 'Explain in chat by default', 'D2 source', 'Do not open a GUI or generate files unless explicitly requested']) assert.ok(teach.includes(phrase), `teach: ${phrase}`);
 if (process.env.HERDR_SKILL_DIR) {
   const skill = readFileSync(resolve(process.env.HERDR_SKILL_DIR, 'SKILL.md'), 'utf8');
   const core = readFileSync(resolve(process.env.HERDR_SKILL_DIR, 'references/core.md'), 'utf8');
