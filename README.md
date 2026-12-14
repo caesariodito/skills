@@ -13,6 +13,8 @@ ln -s /absolute/path/to/skills/pi/AGENTS.md ~/.pi/agent/AGENTS.md
 
 Use configured `PI_CODING_AGENT_DIR` instead when applicable. Do not overwrite an existing file/link blindly. Restart Pi or `/reload` afterward. Server installer keeps its server-specific runtime baseline; this opt-in link does not replace host policy automatically.
 
+To share the Markdown authoring policy with Claude Code, add `@/absolute/path/to/skills/pi/references/markdown-writing.md` on its own line in `~/.claude/CLAUDE.md`, using the actual checkout path and keeping existing instructions. Start a new Claude Code session afterward.
+
 ## Pi installation
 
 Review source, then install an exact reviewed commit:

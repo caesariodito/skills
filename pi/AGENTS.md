@@ -36,6 +36,7 @@ Load the unslop skill for substantial prose editing or detailed style review. Do
 
 | Trigger | Read or do |
 |---|---|
+| Any `.md` write | Read [Markdown authoring policy](references/markdown-writing.md) before writing. |
 | First user task inside herdr-core | Load herdr-startup when HC_TERMINAL_ID exists; preserve human names and native repo/folder spaces. No startup dialog or startup-triggered delegation. |
 | Repository implementation | Before edits, read [automatic local delivery](references/local-delivery.md). Use a task branch/worktree (dated by default when repository has no branch convention); after checks and required review pass, commit task-owned changes automatically. No automatic push, merge or cleanup. Read-only requests excluded. |
 | Medium/heavy work | Orchestrate, do not execute. Change touching 2+ files, expected >~10 tool calls, or broad investigation: delegate to Herdr `worker` template (`pi --model 9router/cx/gpt-6-sol`) in its own worktree under standing delegation authority; reviews use `reviewer` template (`claude --model claude-opus-5-5`). Orchestrator scopes, briefs, verifies diffs/checks and commits. Keep its context lean: consume handoffs, `git diff --stat` and targeted reads, not full logs or whole files. Questions, single-file edits and verification stay local. |
