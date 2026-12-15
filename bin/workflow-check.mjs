@@ -4,7 +4,7 @@ import { resolve, dirname, basename } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const manifest = JSON.parse(read('package.json'));
-const required = ['unslop', 'teach', 'architect', 'arena', 'independent-review', 'engineering-lifecycle', 'grill-me', 'handoff', 'observability'];
+const required = ['unslop', 'teach', 'architect', 'arena', 'independent-review', 'engineering-lifecycle', 'grill-me', 'handoff', 'observability', 'proofing'];
 for (const name of required) assert.ok(manifest.pi.skills.includes(`./${name}`), name);
 const checked = new Set();
 function checkLinks(path) {
@@ -49,7 +49,10 @@ function ordered(text, first, next) {
   const start = text.indexOf(first), end = text.indexOf(next);
   assert.ok(start >= 0 && end >= 0 && start < end, `${first} must exist before ${next}`);
 }
-for (const [first, next] of [['| Explore |', '| Specify |'], ['| Build and verify |', '| Independent review |']]) {
+for (const [first, next] of [
+  ['| Explore |', '| Specify |'], ['| Build and verify |', '| Independent review |'],
+  ['| Independent review |', '| Fix and recheck |'], ['| Fix and recheck |', '| Proofing |'], ['| Proofing |', '| Done |'],
+]) {
   ordered(lifecycle, first, next);
   assert.throws(() => ordered(lifecycle.replace(first, ''), first, next));
   assert.throws(() => ordered(lifecycle.replace(next, ''), first, next));

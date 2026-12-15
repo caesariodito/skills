@@ -1,6 +1,6 @@
 ---
 name: engineering-lifecycle
-description: Run materially risky changes through exploration, canonical spec, implementation verification, one independent Herdr review and a separate advisory observability companion. Use for credible significant data-loss, security-exposure, broad compatibility or difficult rollback/recovery risk. Routine scoped work stays direct; touching contracts, persistent data, architecture, trust boundaries or concurrency alone does not trigger this workflow.
+description: Run materially risky changes through exploration, canonical spec, implementation verification, one independent Herdr review with an advisory observability companion, and final acceptance proofing. Use for credible significant data-loss, security-exposure, broad compatibility or difficult rollback/recovery risk. Routine scoped work stays direct; touching contracts, persistent data, architecture, trust boundaries or concurrency alone does not trigger this workflow.
 ---
 
 # Engineering lifecycle
@@ -19,7 +19,8 @@ One workflow authority. Routine scoped work uses direct implementation and focus
 | Build and verify | Small approved slices, one writer per checkout, focused regression plus required broader checks. Verify actual user behavior where relevant. Missing checks stay visible. |
 | Independent review | Load [independent-review](../independent-review/SKILL.md) after author checks pass. Parent launches one fresh implementation reviewer and one separate [observability](../observability/SKILL.md) companion in parallel against the same exact snapshot; see final section. Implementation reviewer covers intent, security, sufficiency, simplicity and documented project future. No recursive review or extra panel. |
 | Fix and recheck | Verify findings, fix blockers, record dismissals/deferrals and rerun checks. Reviewer rechecks exact updated scope. Material design changes update the spec; report related scope/design changes at completion; ask only for unresolved blocking decisions or protected actions not already authorized. Two unresolved rounds stop with blocker. |
-| Done | Acceptance evidence, relevant checks, required independent review and blocker disposition recorded. Report source paths, results, observability advice/coverage gaps and residual limits. Observability advice is not a completion gate; no completion claim when the required implementation-review gate is blocked. |
+| Proofing | After both review workstreams are resolved, the parent runs [proofing](../proofing/SKILL.md) on the exact final reviewed snapshot. Verify applicable acceptance through actual artifact behavior and record evidence. An unavailable observability companion remains advisory. Where runtime proofing does not apply, record why in the report; do not run a no-op check. |
+| Done | Record acceptance evidence, relevant checks, required independent review, proofing and blocker disposition. Report source and evidence paths, results, observability advice/coverage gaps and residual limits. Required review and acceptance gates must pass or have an explicit user waiver recorded in the spec. |
 
 ## Exploration authority
 
@@ -41,6 +42,8 @@ Exploration does not authorize production edits, dependency installation, extern
 Feedback updates canonical source first. Optional HTML/JSON/diagrams derive from it. Load implementation-review/technical-spec only when requested or clearly useful; follow their scoped preview rules. Use [shared Markdown preview](../implementation-review/SKILL.md) on request, not another authored HTML copy. Working generative UI is explanatory, not durable source or implicit decision channel.
 
 ## Completion boundaries
+
+Proofing is parent-run, not another review or agent assignment. A proofing blocker returns to normal fix and recheck within the same bounded rounds: rerun affected checks and required review, resolve both review workstreams, then reproof the exact updated reviewed snapshot. Required acceptance failures or evidence gaps block completion and commit until resolved or explicitly waived by the user in the spec. Report optional gaps without blocking; do not present waived or unverified cases as passed.
 
 Required reviewer spawning has standing global authorization; no separate grant prompt. If Herdr/independence is unavailable, report the blocker immediately; required gate stays blocked until environment is supplied or user explicitly waives it in spec. Routine work does not acquire mandatory specs or independent review. Reviewer role itself never triggers another reviewer. Full security audit remains separate from guidance-mode implementation review.
 

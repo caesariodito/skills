@@ -52,8 +52,11 @@ References use skill-relative paths. `<skill-dir>` means directory containing SK
 | engineering-lifecycle | Canonical decisions/approval, implementation verification and completion gates |
 | independent-review | One authorized fresh Herdr reviewer after materially risky implementation, bounded fixes/rechecks; Cloudflare guidance, not full audit |
 | observability | Separate advisory companion alongside every lifecycle implementation review; incident diagnosis, pkg-logging/Sentry/LGTM coverage, optional Monoscope and evidence-based capacity advice |
+| proofing | Run actual artifact behavior against acceptance criteria and capture evidence in a private local HTML report |
 
 Exploration permits scoped scratch sketches and safe local experiments without repeated questions, never implicit production edits, dependencies, external writes or delegation. Required implementation review and bounded delegation use standing global authority; no recursive reviewer. Lifecycle parent also launches a separate advisory observability agent against the same snapshot; its findings or unavailability do not block delivery. Missing independent reviewer blocks completion unless user explicitly waives gate. Use `/skill:teach` in Pi or `/teach` in harnesses with skill slash commands. Accepted decisions return to the canonical spec.
+
+Use `/skill:proofing` in Pi or `/proofing` in Claude Code to verify actual behavior. In the lifecycle, the parent runs proofing on the final reviewed snapshot before completion. Proofing does not replace independent review.
 
 Adapted skills retain MIT license/provenance from pstack commit ae5650febf4320793844c12c4adaa937f417f8da. No upstream plugin, Cursor tool/model dependencies or automatic review panels installed.
 
