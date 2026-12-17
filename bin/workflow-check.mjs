@@ -4,7 +4,7 @@ import { resolve, dirname, basename } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const manifest = JSON.parse(read('package.json'));
-const required = ['unslop', 'teach', 'architect', 'arena', 'independent-review', 'engineering-lifecycle', 'grill-me', 'handoff', 'observability', 'proofing'];
+const required = ['unslop', 'teach', 'architect', 'arena', 'independent-review', 'engineering-lifecycle', 'grill-me', 'handoff', 'observability', 'proofing', 'workflow-learning'];
 for (const name of required) assert.ok(manifest.pi.skills.includes(`./${name}`), name);
 const checked = new Set();
 function checkLinks(path) {
@@ -51,12 +51,14 @@ function ordered(text, first, next) {
 }
 for (const [first, next] of [
   ['| Explore |', '| Specify |'], ['| Build and verify |', '| Independent review |'],
-  ['| Independent review |', '| Fix and recheck |'], ['| Fix and recheck |', '| Proofing |'], ['| Proofing |', '| Done |'],
+  ['| Independent review |', '| Fix and recheck |'], ['| Fix and recheck |', '| Proofing |'], ['| Proofing |', '| Done |'], ['| Done |', '| Learn |'],
 ]) {
   ordered(lifecycle, first, next);
   assert.throws(() => ordered(lifecycle.replace(first, ''), first, next));
   assert.throws(() => ordered(lifecycle.replace(next, ''), first, next));
 }
+assert.match(lifecycle, /^\| Learn \|[^\n]*\[workflow-learning\]\(\.\.\/workflow-learning\/SKILL\.md\)/m);
+assert.match(read('workflow-learning/SKILL.md'), /^disable-model-invocation: true$/m);
 assert.match(lifecycle, /Required reviewer spawning has standing global authorization/);
 assert.match(lifecycle, /Reviewer role itself never triggers another reviewer/);
 const observability = read('observability/SKILL.md');
