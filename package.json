@@ -8,8 +8,8 @@
       "./9router", "./9router-web-fetch", "./9router-web-search",
       "./anti-slop-init", "./architect", "./arena", "./beads", "./cleanup", "./decision-sheet", "./emil-design-eng",
       "./engineering-lifecycle", "./grill-me", "./handoff", "./herdr-startup", "./html-test-cases", "./implementation-review",
-      "./independent-review", "./long-running-mode", "./observability", "./project-init", "./proofing", "./security-audit", "./server-operations",
-      "./teach", "./technical-spec", "./unslop", "./workflow-learning"
+      "./independent-review", "./long-running-mode", "./observability", "./project-init", "./proofing", "./security-audit", "./self-improve", "./server-operations",
+      "./teach", "./technical-spec", "./unslop"
     ]
   }
 }

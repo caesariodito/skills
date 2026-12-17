@@ -21,7 +21,7 @@ One workflow authority. Routine scoped work uses direct implementation and focus
 | Fix and recheck | Verify findings, fix blockers, record dismissals/deferrals and rerun checks. Reviewer rechecks exact updated scope. Material design changes update the spec; report related scope/design changes at completion; ask only for unresolved blocking decisions or protected actions not already authorized. Two unresolved rounds stop with blocker. |
 | Proofing | After both review workstreams are resolved, the parent runs [proofing](../proofing/SKILL.md) on the exact final reviewed snapshot. Verify applicable acceptance through actual artifact behavior and record evidence. An unavailable observability companion remains advisory. Where runtime proofing does not apply, record why in the report; do not run a no-op check. |
 | Done | Record acceptance evidence, relevant checks, required independent review, proofing and blocker disposition. Prepare the final report with source and evidence paths, results, observability advice/coverage gaps and residual limits. Required review and acceptance gates must pass or have an explicit user waiver recorded in the spec. |
-| Learn | After applicable gates and any authorized local commit, and before the final report, the parent uses [workflow-learning](../workflow-learning/SKILL.md) for capture only. Skip if the skill is unavailable or there is no reusable evidence. Advisory only; not a completion gate. |
+| Learn | After applicable gates and any authorized local commit, and before the final report, the parent uses [self-improve](../self-improve/SKILL.md) for capture only. Skip if the skill is unavailable or there is no reusable evidence. Advisory only; not a completion gate. |
 
 ## Exploration authority
 
