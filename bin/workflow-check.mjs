@@ -58,7 +58,13 @@ for (const [first, next] of [
   assert.throws(() => ordered(lifecycle.replace(next, ''), first, next));
 }
 assert.match(lifecycle, /^\| Learn \|[^\n]*\[self-improve\]\(\.\.\/self-improve\/SKILL\.md\)/m);
-assert.match(read('self-improve/SKILL.md'), /^disable-model-invocation: true$/m);
+assert.match(lifecycle, /Learn \|[^\n]*apply one specific nonduplicate rule directly to tracked global `pi\/AGENTS\.md`/);
+assert.match(lifecycle, /Learn \|[^\n]*require user confirmation before editing/);
+assert.match(lifecycle, /Learn \|[^\n]*Advisory only; not a completion gate/);
+const selfImprove = read('self-improve/SKILL.md');
+assert.match(selfImprove, /^disable-model-invocation: true$/m);
+for (const phrase of ['verified user correction', 'sanitized replay scenario', 'smallest specific rule', 'rule already exists', 'Never copy secrets', 'user confirmation', 'local-delivery policy', 'Never push or merge automatically']) assert.ok(selfImprove.includes(phrase), `self-improve: ${phrase}`);
+assert.doesNotMatch(selfImprove, /Capture only|Promotion requires explicit human review/);
 assert.match(lifecycle, /Required reviewer spawning has standing global authorization/);
 assert.match(lifecycle, /Reviewer role itself never triggers another reviewer/);
 const observability = read('observability/SKILL.md');
@@ -85,6 +91,9 @@ if (process.env.HERDR_SKILL_DIR) {
   console.log('Installed core-only Herdr skill contracts: PASS');
 }
 const policy = read('pi/AGENTS.md');
+assert.match(policy, /\| Workflow lesson \|[^\n]*explicit `\/skill:self-improve` or engineering-lifecycle Learn/);
+assert.match(policy, /\| Workflow lesson \|[^\n]*require user confirmation before editing/);
+assert.match(policy, /\| Workflow lesson \|[^\n]*Learn stays advisory/);
 for (const phrase of ['Related work needed to finish the task is authorized', 'Bounded Herdr delegation has standing authorization', 'Agent-run decisions', 'without asking the user', 'Deny anything else', 'never use `--force` to bypass', 'full source-only audits', 'Active security testing requires explicit target authorization', 'Reviewer spawning, child prompts within agent-run limits', 'report path and rules added', 'Report blockers immediately']) assert.ok(policy.includes(phrase), phrase);
 for (const phrase of ['destructive operations', 'irreversible migrations', 'public API breaks', 'new dependencies', 'deployments', 'exposure/auth changes', 'history rewrites and cleanup still require separate explicit authorization', 'everyday Chrome needs explicit live-mode choice']) assert.ok(policy.includes(phrase), phrase);
 for (const path of ['pi/AGENTS.md', 'engineering-lifecycle/SKILL.md', 'independent-review/SKILL.md', 'arena/SKILL.md', 'project-init/SKILL.md']) assert.doesNotMatch(read(path), /Ask before expanding scope|ask before scope expansion|does not authorize reviewer spawning|create only with approval|Do not create or replace repository guidance without approval|Herdr candidates need explicit grant|review environment\/waiver into one question round/);
