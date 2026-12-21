@@ -42,6 +42,16 @@ Exploration does not authorize production edits, dependency installation, extern
 
 Feedback updates canonical source first. Optional HTML/JSON/diagrams derive from it. Load implementation-review/technical-spec only when requested or clearly useful; follow their scoped preview rules. Use [shared Markdown preview](../implementation-review/SKILL.md) on request, not another authored HTML copy. Working generative UI is explanatory, not durable source or implicit decision channel.
 
+## AEL for tracked models
+
+Apply this section only in repositories with a tracked `.ael/` model, including for small or standalone specs. Otherwise follow the existing spec process. Do not install AEL, enroll a repository, or change pins automatically.
+
+The canonical Markdown change spec owns scope, rationale and decisions for the change, acceptance, and rollout/rollback. The `.ael/` model owns durable, machine-checked architecture and contracts. Reference model IDs from Markdown instead of duplicating those definitions.
+
+- For affected modeled surfaces, read `ael contract <file>` while drafting the spec and before editing affected code. Propose model changes only when durable contracts change. Follow repository approval rules for model edits and use repository-approved pins.
+- Run the repository-approved `ael check` for applicable changes. If the model changes, review `ael diff` against the repository-approved base. `spec/readonly` (exit 3) means protected edits are pending human review, not that the check passed.
+- Report missing CLI, unavailable checks, and failed or pending results as verification gaps. Keep required gates in force: AEL does not replace tests, review, or proofing.
+
 ## Completion boundaries
 
 Proofing is parent-run, not another review or agent assignment. A proofing blocker returns to normal fix and recheck within the same bounded rounds: rerun affected checks and required review, resolve both review workstreams, then reproof the exact updated reviewed snapshot. Required acceptance failures or evidence gaps block completion and commit until resolved or explicitly waived by the user in the spec. Report optional gaps without blocking; do not present waived or unverified cases as passed.
